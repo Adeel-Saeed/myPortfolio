@@ -1,0 +1,71 @@
+@model PortfolioApp.Models.Project
+@{
+    ViewData["Title"] = "Edit Project";
+    ViewData["ActivePage"] = "Projects";
+    Layout = "_AdminLayout";
+}
+
+<div class="admin-header">
+    <div>
+        <h1 class="admin-page-title">Edit Project</h1>
+        <p style="font-size:0.85rem; color:var(--text-muted); margin:0;">Update project details</p>
+    </div>
+    <a href="/Admin/Projects" class="btn-outline-custom" style="padding:8px 16px; font-size:0.82rem;">
+        <i class="bi bi-arrow-left"></i> Back
+    </a>
+</div>
+
+<div class="glass-card p-4" style="transition:none; max-width:800px;">
+    <form asp-action="EditProject" asp-controller="Admin" method="post">
+        @Html.AntiForgeryToken()
+        <input asp-for="Id" type="hidden" />
+        <input asp-for="CreatedAt" type="hidden" />
+        <div class="row g-3">
+            <div class="col-12">
+                <label class="form-label">Project Title *</label>
+                <input asp-for="Title" class="form-control-custom" required />
+            </div>
+            <div class="col-12">
+                <label class="form-label">Description *</label>
+                <textarea asp-for="Description" class="form-control-custom" rows="4" required></textarea>
+            </div>
+            <div class="col-md-6">
+                <label class="form-label">Technologies *</label>
+                <input asp-for="Technologies" class="form-control-custom" required />
+                <div style="font-size:0.75rem; color:var(--text-muted); margin-top:4px;">Comma-separated</div>
+            </div>
+            <div class="col-md-6">
+                <label class="form-label">Key Features</label>
+                <input asp-for="Features" class="form-control-custom" />
+                <div style="font-size:0.75rem; color:var(--text-muted); margin-top:4px;">Comma-separated</div>
+            </div>
+            <div class="col-md-6">
+                <label class="form-label">GitHub URL</label>
+                <input asp-for="GitHubUrl" type="url" class="form-control-custom" />
+            </div>
+            <div class="col-md-6">
+                <label class="form-label">Live Demo URL</label>
+                <input asp-for="LiveUrl" type="url" class="form-control-custom" />
+            </div>
+            <div class="col-12">
+                <label class="form-label">Image URL</label>
+                <input asp-for="ImageUrl" type="url" class="form-control-custom" />
+            </div>
+            <div class="col-12">
+                <div style="display:flex; align-items:center; gap:12px; padding:14px; background:var(--bg-card); border:1px solid var(--border); border-radius:10px;">
+                    <input asp-for="IsFeatured" type="checkbox" id="featured" style="width:18px; height:18px; accent-color:var(--primary); cursor:pointer;" />
+                    <div>
+                        <label for="featured" style="font-weight:600; font-size:0.88rem; cursor:pointer; margin:0;">Feature this project</label>
+                        <div style="font-size:0.78rem; color:var(--text-muted);">Featured projects appear on the homepage</div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-12 d-flex gap-3 mt-2">
+                <button type="submit" class="btn-primary-custom">
+                    <i class="bi bi-check-lg"></i> Update Project
+                </button>
+                <a href="/Admin/Projects" class="btn-outline-custom">Cancel</a>
+            </div>
+        </div>
+    </form>
+</div>

@@ -1,0 +1,136 @@
+@{
+    ViewData["Title"] = "Dashboard";
+    ViewData["ActivePage"] = "Dashboard";
+    Layout = "_AdminLayout";
+    var recentMessages = ViewBag.RecentMessages as List<PortfolioApp.Models.ContactMessage> ?? new();
+}
+
+<div class="admin-header">
+    <div>
+        <h1 class="admin-page-title">Dashboard</h1>
+        <p style="font-size:0.85rem; color:var(--text-muted); margin:0;">Welcome back, Admin! Here's your portfolio overview.</p>
+    </div>
+    <div class="d-flex gap-2">
+        <a href="/" target="_blank" class="btn-outline-custom" style="padding:8px 16px; font-size:0.82rem;">
+            <i class="bi bi-arrow-up-right-square"></i> View Site
+        </a>
+        <a href="/Admin/CreateProject" class="btn-primary-custom" style="padding:8px 16px; font-size:0.82rem;">
+            <i class="bi bi-plus-lg"></i> New Project
+        </a>
+    </div>
+</div>
+
+<!-- Stats Row -->
+<div class="row g-3 mb-4">
+    <div class="col-6 col-lg-3">
+        <div class="stat-card">
+            <div class="stat-card-icon" style="background:rgba(0,212,255,0.1);">
+                <i class="bi bi-window-stack" style="color:var(--primary);"></i>
+            </div>
+            <div class="stat-card-num" style="color:var(--primary);">@ViewBag.ProjectCount</div>
+            <div class="stat-card-label">Total Projects</div>
+        </div>
+    </div>
+    <div class="col-6 col-lg-3">
+        <div class="stat-card">
+            <div class="stat-card-icon" style="background:rgba(124,58,237,0.1);">
+                <i class="bi bi-stars" style="color:#a78bfa;"></i>
+            </div>
+            <div class="stat-card-num" style="color:#a78bfa;">@ViewBag.SkillCount</div>
+            <div class="stat-card-label">Skills Listed</div>
+        </div>
+    </div>
+    <div class="col-6 col-lg-3">
+        <div class="stat-card">
+            <div class="stat-card-icon" style="background:rgba(245,158,11,0.1);">
+                <i class="bi bi-chat-square-dots-fill" style="color:var(--accent);"></i>
+            </div>
+            <div class="stat-card-num" style="color:var(--accent);">@ViewBag.MessageCount</div>
+            <div class="stat-card-label">Total Messages</div>
+        </div>
+    </div>
+    <div class="col-6 col-lg-3">
+        <div class="stat-card">
+            <div class="stat-card-icon" style="background:rgba(16,185,129,0.1);">
+                <i class="bi bi-envelope-exclamation-fill" style="color:#34d399;"></i>
+            </div>
+            <div class="stat-card-num" style="color:#34d399;">@ViewBag.UnreadCount</div>
+            <div class="stat-card-label">Unread Messages</div>
+        </div>
+    </div>
+</div>
+
+<!-- Quick Actions + Recent Messages -->
+<div class="row g-4">
+    <!-- Quick Actions -->
+    <div class="col-lg-4">
+        <div class="glass-card p-4" style="transition:none; height:100%;">
+            <h3 style="font-family:var(--font-display); font-size:0.95rem; font-weight:700; margin-bottom:1.25rem; padding-bottom:0.75rem; border-bottom:1px solid var(--border);">
+                Quick Actions
+            </h3>
+            <div class="d-flex flex-column gap-2">
+                @foreach (var action in new[] {
+                    ("/Admin/CreateProject", "bi bi-plus-circle-fill", "Add New Project", "rgba(0,212,255,0.1)", "var(--primary)"),
+                    ("/Admin/CreateSkill", "bi bi-plus-square-fill", "Add New Skill", "rgba(124,58,237,0.1)", "#a78bfa"),
+                    ("/Admin/Projects", "bi bi-pencil-fill", "Manage Projects", "rgba(245,158,11,0.1)", "var(--accent)"),
+                    ("/Admin/Skills", "bi bi-sliders", "Manage Skills", "rgba(16,185,129,0.1)", "#34d399"),
+                    ("/Admin/Messages", "bi bi-chat-square-dots-fill", "View Messages", "rgba(239,68,68,0.1)", "#f87171")
+                })
+                {
+                    <a href="@action.Item1" style="display:flex; align-items:center; gap:12px; padding:10px 12px; background:var(--bg-card); border:1px solid var(--border); border-radius:10px; text-decoration:none; transition:all 0.2s; color:var(--text-primary);"
+                       onmouseover="this.style.borderColor='var(--border-active)'; this.style.background='var(--bg-card-hover)';"
+                       onmouseout="this.style.borderColor='var(--border)'; this.style.background='var(--bg-card)';">
+                        <div style="width:34px; height:34px; border-radius:8px; background:@action.Item4; display:flex; align-items:center; justify-content:center; flex-shrink:0;">
+                            <i class="@action.Item2" style="color:@action.Item5; font-size:0.9rem;"></i>
+                        </div>
+                        <span style="font-size:0.88rem; font-weight:500;">@action.Item3</span>
+                        <i class="bi bi-chevron-right ms-auto" style="font-size:0.7rem; color:var(--text-muted);"></i>
+                    </a>
+                }
+            </div>
+        </div>
+    </div>
+
+    <!-- Recent Messages -->
+    <div class="col-lg-8">
+        <div class="glass-card p-4" style="transition:none;">
+            <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:1.25rem; padding-bottom:0.75rem; border-bottom:1px solid var(--border);">
+                <h3 style="font-family:var(--font-display); font-size:0.95rem; font-weight:700; margin:0;">Recent Messages</h3>
+                <a href="/Admin/Messages" style="font-size:0.8rem; color:var(--primary); text-decoration:none;">View All →</a>
+            </div>
+            @if (!recentMessages.Any())
+            {
+                <div style="text-align:center; padding:2rem 0; color:var(--text-muted); font-size:0.88rem;">
+                    <i class="bi bi-inbox" style="font-size:2rem; display:block; margin-bottom:0.5rem;"></i>
+                    No messages yet
+                </div>
+            }
+            else
+            {
+                <div class="d-flex flex-column gap-2">
+                    @foreach (var msg in recentMessages)
+                    {
+                        <a href="/Admin/ViewMessage/@msg.Id" style="display:flex; align-items:flex-start; gap:12px; padding:12px; background:var(--bg-card); border:1px solid var(--border); border-radius:10px; text-decoration:none; color:var(--text-primary); transition:all 0.2s; @(!msg.IsRead ? "border-color:rgba(0,212,255,0.3);" : "")"
+                           onmouseover="this.style.background='var(--bg-card-hover)';"
+                           onmouseout="this.style.background='var(--bg-card)';">
+                            <div style="width:38px; height:38px; border-radius:50%; background:var(--gradient-1); display:flex; align-items:center; justify-content:center; font-family:var(--font-display); font-weight:700; font-size:0.9rem; color:#fff; flex-shrink:0;">
+                                @msg.Name.Substring(0,1).ToUpper()
+                            </div>
+                            <div style="flex:1; min-width:0;">
+                                <div style="display:flex; align-items:center; gap:8px; margin-bottom:2px;">
+                                    <span style="font-weight:600; font-size:0.88rem;">@msg.Name</span>
+                                    @if (!msg.IsRead)
+                                    {
+                                        <span style="width:7px; height:7px; border-radius:50%; background:var(--primary); flex-shrink:0;"></span>
+                                    }
+                                    <span style="font-size:0.75rem; color:var(--text-muted); margin-left:auto; flex-shrink:0;">@msg.SentAt.ToString("MMM d")</span>
+                                </div>
+                                <div style="font-size:0.82rem; color:var(--text-secondary); white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">@msg.Subject</div>
+                            </div>
+                        </a>
+                    }
+                </div>
+            }
+        </div>
+    </div>
+</div>

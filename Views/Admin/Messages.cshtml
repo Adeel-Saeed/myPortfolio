@@ -1,0 +1,72 @@
+@model List<PortfolioApp.Models.ContactMessage>
+@{
+    ViewData["Title"] = "Messages";
+    ViewData["ActivePage"] = "Messages";
+    Layout = "_AdminLayout";
+}
+
+<div class="admin-header">
+    <div>
+        <h1 class="admin-page-title">Messages</h1>
+        <p style="font-size:0.85rem; color:var(--text-muted); margin:0;">
+            @Model.Count message(s) total &mdash;
+            <span style="color:var(--primary);">@Model.Count(m => !m.IsRead) unread</span>
+        </p>
+    </div>
+</div>
+
+@if (!Model.Any())
+{
+    <div class="glass-card p-5 text-center" style="transition:none;">
+        <i class="bi bi-inbox" style="font-size:3rem; color:var(--text-muted); display:block; margin-bottom:1rem;"></i>
+        <p style="color:var(--text-muted);">No messages received yet.</p>
+    </div>
+}
+else
+{
+    <div class="d-flex flex-column gap-2">
+        @foreach (var msg in Model)
+        {
+            <div style="background:var(--bg-card); border:1px solid @(!msg.IsRead ? "rgba(0,212,255,0.3)" : "var(--border)"); border-radius:var(--radius-sm); padding:1rem 1.25rem; display:flex; align-items:center; gap:16px; transition:all 0.2s;"
+                 onmouseover="this.style.background='var(--bg-card-hover)';"
+                 onmouseout="this.style.background='var(--bg-card)';">
+                <!-- Avatar -->
+                <div style="width:44px; height:44px; border-radius:50%; background:var(--gradient-1); display:flex; align-items:center; justify-content:center; font-family:var(--font-display); font-weight:700; font-size:1rem; color:#fff; flex-shrink:0;">
+                    @msg.Name.Substring(0,1).ToUpper()
+                </div>
+                <!-- Info -->
+                <div style="flex:1; min-width:0;">
+                    <div style="display:flex; align-items:center; gap:8px; margin-bottom:3px; flex-wrap:wrap;">
+                        <span style="font-weight:700; font-size:0.9rem;">@msg.Name</span>
+                        <span style="font-size:0.78rem; color:var(--text-muted);">@msg.Email</span>
+                        @if (!msg.IsRead)
+                        {
+                            <span style="background:rgba(0,212,255,0.15); border:1px solid rgba(0,212,255,0.3); color:var(--primary); padding:1px 8px; border-radius:50px; font-size:0.68rem; font-weight:700;">NEW</span>
+                        }
+                    </div>
+                    <div style="font-size:0.85rem; color:var(--text-secondary); font-weight:500; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; max-width:500px;">
+                        @msg.Subject
+                    </div>
+                </div>
+                <!-- Date -->
+                <div style="font-size:0.8rem; color:var(--text-muted); text-align:right; flex-shrink:0;">
+                    <div>@msg.SentAt.ToString("MMM d, yyyy")</div>
+                    <div>@msg.SentAt.ToString("h:mm tt")</div>
+                </div>
+                <!-- Actions -->
+                <div class="d-flex gap-2 flex-shrink-0">
+                    <a href="/Admin/ViewMessage/@msg.Id" style="padding:6px 12px; background:rgba(0,212,255,0.1); border:1px solid rgba(0,212,255,0.2); color:var(--primary); border-radius:7px; text-decoration:none; font-size:0.78rem; font-weight:600; display:inline-flex; align-items:center; gap:4px;">
+                        <i class="bi bi-eye-fill"></i> Read
+                    </a>
+                    <form asp-action="DeleteMessage" asp-controller="Admin" method="post" data-confirm="Delete this message?">
+                        <input type="hidden" name="id" value="@msg.Id" />
+                        @Html.AntiForgeryToken()
+                        <button type="submit" style="padding:6px 12px; background:rgba(239,68,68,0.1); border:1px solid rgba(239,68,68,0.2); color:#f87171; border-radius:7px; cursor:pointer; font-size:0.78rem; font-weight:600; display:inline-flex; align-items:center; gap:4px;">
+                            <i class="bi bi-trash-fill"></i>
+                        </button>
+                    </form>
+                </div>
+            </div>
+        }
+    </div>
+}

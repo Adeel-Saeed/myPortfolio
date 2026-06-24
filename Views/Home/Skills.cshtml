@@ -1,0 +1,126 @@
+@model Dictionary<string, List<PortfolioApp.Models.Skill>>
+@{
+    ViewData["Title"] = "Skills";
+    var categoryIcons = new Dictionary<string, string>
+    {
+        ["Languages"] = "bi bi-code-slash",
+        ["Frameworks"] = "bi bi-layers-fill",
+        ["Databases"] = "bi bi-database-fill",
+        ["Tools"] = "bi bi-tools"
+    };
+    var categoryColors = new Dictionary<string, string>
+    {
+        ["Languages"] = "rgba(0,212,255,0.1)",
+        ["Frameworks"] = "rgba(124,58,237,0.1)",
+        ["Databases"] = "rgba(245,158,11,0.1)",
+        ["Tools"] = "rgba(16,185,129,0.1)"
+    };
+    var textColors = new Dictionary<string, string>
+    {
+        ["Languages"] = "var(--primary)",
+        ["Frameworks"] = "#a78bfa",
+        ["Databases"] = "var(--accent)",
+        ["Tools"] = "#34d399"
+    };
+}
+
+<section style="padding-top:5rem;">
+    <div class="container">
+        <div class="row mb-5">
+            <div class="col-lg-7">
+                <div class="section-label">Technical Skills</div>
+                <h1 class="section-title">My Technology Stack</h1>
+                <p class="section-desc" style="max-width:520px;">
+                    A comprehensive overview of the technologies, frameworks, and tools I work with to build powerful web applications.
+                </p>
+            </div>
+        </div>
+
+        <!-- Overview Cards -->
+        <div class="row g-3 mb-5">
+            @foreach (var category in Model)
+            {
+                var icon = categoryIcons.GetValueOrDefault(category.Key, "bi bi-code");
+                var bg = categoryColors.GetValueOrDefault(category.Key, "rgba(0,212,255,0.1)");
+                var color = textColors.GetValueOrDefault(category.Key, "var(--primary)");
+                <div class="col-6 col-md-3 reveal">
+                    <div class="glass-card p-3 text-center">
+                        <div style="width:50px; height:50px; border-radius:14px; background:@bg; display:flex; align-items:center; justify-content:center; margin:0 auto 0.75rem;">
+                            <i class="@icon" style="color:@color; font-size:1.3rem;"></i>
+                        </div>
+                        <div style="font-family:var(--font-display); font-size:1.5rem; font-weight:800; color:@color;">@category.Value.Count</div>
+                        <div style="font-size:0.78rem; color:var(--text-muted); text-transform:uppercase; letter-spacing:0.5px;">@category.Key</div>
+                    </div>
+                </div>
+            }
+        </div>
+
+        <!-- Skill Categories -->
+        <div class="row g-4">
+            @foreach (var category in Model)
+            {
+                var icon = categoryIcons.GetValueOrDefault(category.Key, "bi bi-code");
+                var bg = categoryColors.GetValueOrDefault(category.Key, "rgba(0,212,255,0.1)");
+                var color = textColors.GetValueOrDefault(category.Key, "var(--primary)");
+                <div class="col-lg-6 reveal">
+                    <div class="glass-card p-4 h-100" style="transition:none;">
+                        <div class="d-flex align-items-center gap-3 mb-3">
+                            <div style="width:44px; height:44px; border-radius:12px; background:@bg; display:flex; align-items:center; justify-content:center; flex-shrink:0;">
+                                <i class="@icon" style="color:@color; font-size:1.1rem;"></i>
+                            </div>
+                            <div>
+                                <div class="skill-category-title mb-0" style="color:@color; border:none; padding:0;">@category.Key</div>
+                                <div style="font-size:0.78rem; color:var(--text-muted);">@category.Value.Count skills</div>
+                            </div>
+                        </div>
+
+                        @foreach (var skill in category.Value.OrderByDescending(s => s.ProficiencyLevel))
+                        {
+                            <div class="skill-item">
+                                <div class="skill-name">
+                                    @if (!string.IsNullOrEmpty(skill.IconClass))
+                                    {
+                                        <i class="@skill.IconClass" style="color:@color;"></i>
+                                    }
+                                    else
+                                    {
+                                        <i class="bi bi-dot" style="color:@color;"></i>
+                                    }
+                                    @skill.Name
+                                </div>
+                                <div class="skill-bar-wrap">
+                                    <div class="skill-bar">
+                                        <div class="skill-bar-fill" data-width="@skill.ProficiencyLevel"
+                                             style="background:linear-gradient(90deg, @color, @(color.Replace("var(--primary)", "#7c3aed").Replace("#a78bfa", "var(--accent)").Replace("var(--accent)", "#f59e0b").Replace("#34d399", "var(--primary)")));">
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="skill-pct" style="color:@color;">@skill.ProficiencyLevel%</div>
+                            </div>
+                        }
+                    </div>
+                </div>
+            }
+        </div>
+
+        <!-- Other Competencies -->
+        <div class="reveal mt-5">
+            <div class="glass-card p-4" style="transition:none;">
+                <h3 style="font-family:var(--font-display); font-size:1rem; font-weight:700; margin-bottom:1.25rem; color:var(--text-primary);">
+                    Additional Competencies
+                </h3>
+                <div class="d-flex flex-wrap gap-2">
+                    @foreach (var item in new[] {
+                        "MVC Architecture", "SOLID Principles", "RESTful APIs",
+                        "Clean Code", "Responsive Design", "Database Design",
+                        "Authentication & Authorization", "LINQ", "Git Version Control",
+                        "UI/UX Best Practices", "Agile Development", "Code Review"
+                    })
+                    {
+                        <span class="badge-tech">@item</span>
+                    }
+                </div>
+            </div>
+        </div>
+    </div>
+</section>

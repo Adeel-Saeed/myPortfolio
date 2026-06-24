@@ -1,0 +1,87 @@
+@model List<PortfolioApp.Models.Skill>
+@{
+    ViewData["Title"] = "Manage Skills";
+    ViewData["ActivePage"] = "Skills";
+    Layout = "_AdminLayout";
+}
+
+<div class="admin-header">
+    <div>
+        <h1 class="admin-page-title">Skills</h1>
+        <p style="font-size:0.85rem; color:var(--text-muted); margin:0;">Manage your technical skills</p>
+    </div>
+    <a href="/Admin/CreateSkill" class="btn-primary-custom" style="padding:9px 18px; font-size:0.85rem;">
+        <i class="bi bi-plus-lg"></i> Add Skill
+    </a>
+</div>
+
+@if (!Model.Any())
+{
+    <div class="glass-card p-5 text-center" style="transition:none;">
+        <i class="bi bi-stars" style="font-size:3rem; color:var(--text-muted); display:block; margin-bottom:1rem;"></i>
+        <p style="color:var(--text-muted); margin-bottom:1rem;">No skills added yet.</p>
+        <a href="/Admin/CreateSkill" class="btn-primary-custom">
+            <i class="bi bi-plus-lg"></i> Add First Skill
+        </a>
+    </div>
+}
+else
+{
+    <div class="glass-card overflow-hidden" style="transition:none;">
+        <table class="table-custom">
+            <thead>
+                <tr>
+                    <th>Skill</th>
+                    <th>Category</th>
+                    <th style="min-width:160px;">Proficiency</th>
+                    <th>Order</th>
+                    <th style="text-align:right;">Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var skill in Model)
+                {
+                    <tr>
+                        <td>
+                            <div style="display:flex; align-items:center; gap:10px;">
+                                @if (!string.IsNullOrEmpty(skill.IconClass))
+                                {
+                                    <i class="@skill.IconClass" style="font-size:1.3rem; color:var(--primary); width:24px;"></i>
+                                }
+                                <span style="font-weight:600; font-size:0.9rem;">@skill.Name</span>
+                            </div>
+                        </td>
+                        <td>
+                            <span style="background:rgba(0,212,255,0.08); border:1px solid rgba(0,212,255,0.15); color:var(--primary); padding:2px 10px; border-radius:50px; font-size:0.72rem; font-weight:500;">
+                                @skill.Category
+                            </span>
+                        </td>
+                        <td>
+                            <div style="display:flex; align-items:center; gap:10px;">
+                                <div style="flex:1; height:5px; background:var(--border); border-radius:3px; overflow:hidden;">
+                                    <div style="height:100%; width:@skill.ProficiencyLevel%; background:var(--gradient-1); border-radius:3px;"></div>
+                                </div>
+                                <span style="font-size:0.8rem; font-weight:700; color:var(--primary); min-width:36px;">@skill.ProficiencyLevel%</span>
+                            </div>
+                        </td>
+                        <td style="font-size:0.85rem; color:var(--text-muted);">@skill.SortOrder</td>
+                        <td>
+                            <div class="d-flex gap-2 justify-content-end">
+                                <a href="/Admin/EditSkill/@skill.Id" style="padding:5px 12px; background:rgba(0,212,255,0.1); border:1px solid rgba(0,212,255,0.2); color:var(--primary); border-radius:7px; text-decoration:none; font-size:0.78rem; font-weight:600; display:inline-flex; align-items:center; gap:4px;">
+                                    <i class="bi bi-pencil-fill"></i> Edit
+                                </a>
+                                <form asp-action="DeleteSkill" asp-controller="Admin" method="post" data-confirm="Delete '@skill.Name'?">
+                                    <input type="hidden" name="id" value="@skill.Id" />
+                                    @Html.AntiForgeryToken()
+                                    <button type="submit" style="padding:5px 12px; background:rgba(239,68,68,0.1); border:1px solid rgba(239,68,68,0.2); color:#f87171; border-radius:7px; cursor:pointer; font-size:0.78rem; font-weight:600; display:inline-flex; align-items:center; gap:4px;">
+                                        <i class="bi bi-trash-fill"></i> Delete
+                                    </button>
+                                </form>
+                            </div>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+}

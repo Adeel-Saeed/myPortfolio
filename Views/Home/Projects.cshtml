@@ -1,0 +1,119 @@
+@model List<PortfolioApp.Models.Project>
+@{
+    ViewData["Title"] = "Projects";
+}
+
+<section style="padding-top:5rem;">
+    <div class="container">
+        <div class="row mb-5">
+            <div class="col-lg-7">
+                <div class="section-label">Portfolio</div>
+                <h1 class="section-title">Projects I've Built</h1>
+                <p class="section-desc" style="max-width:520px;">
+                    A collection of web applications built with modern technologies, focusing on clean architecture and great user experience.
+                </p>
+            </div>
+            <div class="col-lg-5 d-flex align-items-center justify-content-lg-end mt-3 mt-lg-0">
+                <a href="https://github.com/AdeelSaeed" target="_blank" class="btn-outline-custom">
+                    <i class="bi bi-github"></i> View GitHub Profile
+                </a>
+            </div>
+        </div>
+
+        @if (!Model.Any())
+        {
+            <div class="text-center py-5">
+                <i class="bi bi-folder-x" style="font-size:3rem; color:var(--text-muted); display:block; margin-bottom:1rem;"></i>
+                <p style="color:var(--text-muted);">No projects yet. Check back soon!</p>
+            </div>
+        }
+        else
+        {
+            <div class="row g-4">
+                @foreach (var project in Model)
+                {
+                    <div class="col-lg-6 reveal">
+                        <div class="project-card h-100">
+                            <div class="project-card-img">
+                                @if (!string.IsNullOrEmpty(project.ImageUrl))
+                                {
+                                    <img src="@project.ImageUrl" alt="@project.Title" />
+                                }
+                                else
+                                {
+                                    <div style="display:flex; flex-direction:column; align-items:center; gap:8px;">
+                                        <i class="bi bi-window-stack" style="font-size:3rem; color:var(--primary); opacity:0.4;"></i>
+                                        <span style="font-size:0.75rem; color:var(--text-muted);">@project.Title</span>
+                                    </div>
+                                }
+                                @if (project.IsFeatured)
+                                {
+                                    <div style="position:absolute; top:12px; right:12px; background:rgba(245,158,11,0.15); border:1px solid rgba(245,158,11,0.3); color:var(--accent); padding:3px 10px; border-radius:50px; font-size:0.7rem; font-weight:700; letter-spacing:0.5px;">
+                                        ★ FEATURED
+                                    </div>
+                                }
+                            </div>
+                            <div class="project-card-body">
+                                <h3 class="project-card-title">@project.Title</h3>
+                                <p class="project-card-desc">@project.Description</p>
+
+                                <!-- Features -->
+                                @if (!string.IsNullOrEmpty(project.Features))
+                                {
+                                    <div style="margin-bottom:1.25rem;">
+                                        <div style="font-size:0.72rem; font-weight:700; color:var(--text-muted); text-transform:uppercase; letter-spacing:0.5px; margin-bottom:6px;">Key Features</div>
+                                        <div class="d-flex flex-wrap gap-1">
+                                            @foreach (var feature in project.Features.Split(','))
+                                            {
+                                                <span style="background:rgba(16,185,129,0.08); border:1px solid rgba(16,185,129,0.2); color:#34d399; padding:2px 8px; border-radius:4px; font-size:0.72rem;">
+                                                    ✓ @feature.Trim()
+                                                </span>
+                                            }
+                                        </div>
+                                    </div>
+                                }
+
+                                <div class="tech-tags">
+                                    @foreach (var tech in project.Technologies.Split(','))
+                                    {
+                                        <span class="tech-tag">@tech.Trim()</span>
+                                    }
+                                </div>
+
+                                <div class="project-links">
+                                    @if (!string.IsNullOrEmpty(project.GitHubUrl))
+                                    {
+                                        <a href="@project.GitHubUrl" target="_blank" class="project-link primary">
+                                            <i class="bi bi-github"></i> Source Code
+                                        </a>
+                                    }
+                                    @if (!string.IsNullOrEmpty(project.LiveUrl))
+                                    {
+                                        <a href="@project.LiveUrl" target="_blank" class="project-link primary">
+                                            <i class="bi bi-arrow-up-right-square"></i> Live Demo
+                                        </a>
+                                    }
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                }
+            </div>
+        }
+
+        <!-- CTA -->
+        <div class="reveal mt-5">
+            <div class="glass-card p-4 text-center" style="transition:none; background:linear-gradient(135deg, rgba(0,212,255,0.04), rgba(124,58,237,0.04));">
+                <h3 style="font-family:var(--font-display); font-size:1.3rem; font-weight:700; margin-bottom:0.5rem;">
+                    Interested in working together?
+                </h3>
+                <p style="color:var(--text-secondary); font-size:0.9rem; margin-bottom:1.25rem;">
+                    I'm always excited to take on new challenges and build innovative solutions.
+                </p>
+                <a href="/Home/Contact" class="btn-primary-custom">
+                    <i class="bi bi-chat-dots-fill"></i> Let's Talk
+                </a>
+            </div>
+        </div>
+    </div>
+</section>

@@ -1,0 +1,114 @@
+@model PortfolioApp.Models.ContactMessage
+@{
+    ViewData["Title"] = "Contact";
+}
+
+<section style="padding-top:5rem;">
+    <div class="container">
+        <div class="row mb-5">
+            <div class="col-lg-7">
+                <div class="section-label">Get In Touch</div>
+                <h1 class="section-title">Let's Build Something Together</h1>
+                <p class="section-desc" style="max-width:520px;">
+                    Have a project in mind or an opportunity to discuss? I'd love to hear from you. Fill out the form and I'll get back to you as soon as possible.
+                </p>
+            </div>
+        </div>
+
+        <div class="row g-5">
+            <!-- Contact Info -->
+            <div class="col-lg-4">
+                <div class="d-flex flex-column gap-3">
+                    <a href="mailto:adeelsaeed.877@gmail.com" class="contact-info-item" style="color:var(--text-primary); text-decoration:none;">
+                        <div class="contact-icon"><i class="bi bi-envelope-fill"></i></div>
+                        <div>
+                            <div class="contact-label">Email</div>
+                            <div class="contact-value">adeelsaeed.877@gmail.com</div>
+                        </div>
+                    </a>
+
+                    <a href="tel:+923119088554" class="contact-info-item" style="color:var(--text-primary); text-decoration:none;">
+                        <div class="contact-icon"><i class="bi bi-telephone-fill"></i></div>
+                        <div>
+                            <div class="contact-label">Phone</div>
+                            <div class="contact-value">+92 311 9088554</div>
+                        </div>
+                    </a>
+
+                    <a href="https://github.com/AdeelSaeed" target="_blank" class="contact-info-item" style="color:var(--text-primary); text-decoration:none;">
+                        <div class="contact-icon"><i class="bi bi-github"></i></div>
+                        <div>
+                            <div class="contact-label">GitHub</div>
+                            <div class="contact-value">Adeel Saeed</div>
+                        </div>
+                    </a>
+
+                    <div class="contact-info-item" style="cursor:default;">
+                        <div class="contact-icon"><i class="bi bi-geo-alt-fill"></i></div>
+                        <div>
+                            <div class="contact-label">Location</div>
+                            <div class="contact-value">Pakistan 🇵🇰</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Availability Card -->
+                <div class="glass-card p-3 mt-3" style="transition:none;">
+                    <div style="display:flex; align-items:center; gap:8px; margin-bottom:0.75rem;">
+                        <span style="width:9px; height:9px; border-radius:50%; background:#34d399; animation:pulse 2s infinite; flex-shrink:0;"></span>
+                        <span style="font-weight:600; font-size:0.88rem; color:#34d399;">Currently Available</span>
+                    </div>
+                    <p style="font-size:0.82rem; color:var(--text-secondary); margin:0; line-height:1.6;">
+                        Open to freelance projects, internships, and full-time opportunities. Typical response time: within 24 hours.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Contact Form -->
+            <div class="col-lg-8">
+                <div class="glass-card p-4 reveal" style="transition:none;">
+                    <h2 style="font-family:var(--font-display); font-size:1.2rem; font-weight:700; margin-bottom:1.75rem; padding-bottom:1rem; border-bottom:1px solid var(--border);">
+                        Send Me a Message
+                    </h2>
+
+                    <form asp-action="Contact" asp-controller="Home" method="post">
+                        @Html.AntiForgeryToken()
+                        <div class="row g-3">
+                            <div class="col-sm-6">
+                                <label class="form-label">Your Name *</label>
+                                <input asp-for="Name" class="form-control-custom" placeholder="Muhammad Ali" required />
+                                <span asp-validation-for="Name" class="field-validation-error"></span>
+                            </div>
+                            <div class="col-sm-6">
+                                <label class="form-label">Email Address *</label>
+                                <input asp-for="Email" type="email" class="form-control-custom" placeholder="ali@example.com" required />
+                                <span asp-validation-for="Email" class="field-validation-error"></span>
+                            </div>
+                            <div class="col-12">
+                                <label class="form-label">Subject *</label>
+                                <input asp-for="Subject" class="form-control-custom" placeholder="Project Inquiry / Job Opportunity / Freelance Work" required />
+                                <span asp-validation-for="Subject" class="field-validation-error"></span>
+                            </div>
+                            <div class="col-12">
+                                <label class="form-label">Message *</label>
+                                <textarea asp-for="Message" class="form-control-custom" placeholder="Tell me about your project, requirements, timeline, and budget..." rows="6" required></textarea>
+                                <span asp-validation-for="Message" class="field-validation-error"></span>
+                            </div>
+                            <div class="col-12">
+                                <button type="submit" class="btn-primary-custom">
+                                    <i class="bi bi-send-fill"></i> Send Message
+                                </button>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+@section Scripts {
+    <script src="https://cdn.jsdelivr.net/npm/jquery-validation@1.19.5/dist/jquery.validate.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/jquery-validation-unobtrusive@3.2.12/jquery.validate.unobtrusive.min.js"></script>
+    <script src="https://code.jquery.com/jquery-3.7.0.min.js"></script>
+}

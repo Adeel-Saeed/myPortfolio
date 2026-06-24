@@ -1,0 +1,62 @@
+@model PortfolioApp.Models.Skill
+@{
+    ViewData["Title"] = "Edit Skill";
+    ViewData["ActivePage"] = "Skills";
+    Layout = "_AdminLayout";
+}
+
+<div class="admin-header">
+    <div>
+        <h1 class="admin-page-title">Edit Skill</h1>
+        <p style="font-size:0.85rem; color:var(--text-muted); margin:0;">Update skill details</p>
+    </div>
+    <a href="/Admin/Skills" class="btn-outline-custom" style="padding:8px 16px; font-size:0.82rem;">
+        <i class="bi bi-arrow-left"></i> Back
+    </a>
+</div>
+
+<div class="glass-card p-4" style="transition:none; max-width:600px;">
+    <form asp-action="EditSkill" asp-controller="Admin" method="post">
+        @Html.AntiForgeryToken()
+        <input asp-for="Id" type="hidden" />
+        <div class="row g-3">
+            <div class="col-md-6">
+                <label class="form-label">Skill Name *</label>
+                <input asp-for="Name" class="form-control-custom" required />
+            </div>
+            <div class="col-md-6">
+                <label class="form-label">Category *</label>
+                <select asp-for="Category" class="form-control-custom" required>
+                    <option value="Languages">Languages</option>
+                    <option value="Frameworks">Frameworks</option>
+                    <option value="Databases">Databases</option>
+                    <option value="Tools">Tools</option>
+                    <option value="Other">Other</option>
+                </select>
+            </div>
+            <div class="col-12">
+                <label class="form-label">Proficiency Level: <span id="pctDisplay" style="color:var(--primary); font-weight:700;">@Model.ProficiencyLevel%</span></label>
+                <input asp-for="ProficiencyLevel" type="range" min="0" max="100" step="5"
+                       style="width:100%; accent-color:var(--primary); margin-top:6px; cursor:pointer;"
+                       oninput="document.getElementById('pctDisplay').textContent = this.value + '%'" />
+                <div style="display:flex; justify-content:space-between; font-size:0.72rem; color:var(--text-muted); margin-top:3px;">
+                    <span>Beginner</span><span>Intermediate</span><span>Expert</span>
+                </div>
+            </div>
+            <div class="col-md-6">
+                <label class="form-label">Icon Class</label>
+                <input asp-for="IconClass" class="form-control-custom" />
+            </div>
+            <div class="col-md-6">
+                <label class="form-label">Sort Order</label>
+                <input asp-for="SortOrder" type="number" class="form-control-custom" min="1" />
+            </div>
+            <div class="col-12 d-flex gap-3 mt-2">
+                <button type="submit" class="btn-primary-custom">
+                    <i class="bi bi-check-lg"></i> Update Skill
+                </button>
+                <a href="/Admin/Skills" class="btn-outline-custom">Cancel</a>
+            </div>
+        </div>
+    </form>
+</div>

@@ -1,0 +1,85 @@
+@model PortfolioApp.Models.ContactMessage
+@{
+    ViewData["Title"] = "View Message";
+    ViewData["ActivePage"] = "Messages";
+    Layout = "_AdminLayout";
+}
+
+<div class="admin-header">
+    <div>
+        <h1 class="admin-page-title">Message Details</h1>
+        <p style="font-size:0.85rem; color:var(--text-muted); margin:0;">Received @Model.SentAt.ToString("MMMM d, yyyy 'at' h:mm tt")</p>
+    </div>
+    <div class="d-flex gap-2">
+        <a href="/Admin/Messages" class="btn-outline-custom" style="padding:8px 16px; font-size:0.82rem;">
+            <i class="bi bi-arrow-left"></i> All Messages
+        </a>
+        <form asp-action="DeleteMessage" asp-controller="Admin" method="post" data-confirm="Delete this message permanently?">
+            <input type="hidden" name="id" value="@Model.Id" />
+            @Html.AntiForgeryToken()
+            <button type="submit" style="padding:8px 16px; background:rgba(239,68,68,0.1); border:1px solid rgba(239,68,68,0.25); color:#f87171; border-radius:50px; cursor:pointer; font-size:0.82rem; font-weight:600; display:inline-flex; align-items:center; gap:6px;">
+                <i class="bi bi-trash-fill"></i> Delete
+            </button>
+        </form>
+    </div>
+</div>
+
+<div class="row g-4">
+    <div class="col-lg-8">
+        <div class="glass-card p-4" style="transition:none;">
+            <!-- Subject -->
+            <div style="padding-bottom:1.25rem; margin-bottom:1.25rem; border-bottom:1px solid var(--border);">
+                <div style="font-size:0.72rem; color:var(--text-muted); text-transform:uppercase; letter-spacing:0.5px; font-weight:600; margin-bottom:4px;">Subject</div>
+                <div style="font-family:var(--font-display); font-size:1.2rem; font-weight:700;">@Model.Subject</div>
+            </div>
+            <!-- Message Body -->
+            <div>
+                <div style="font-size:0.72rem; color:var(--text-muted); text-transform:uppercase; letter-spacing:0.5px; font-weight:600; margin-bottom:10px;">Message</div>
+                <div style="color:var(--text-secondary); line-height:1.8; font-size:0.95rem; white-space:pre-wrap;">@Model.Message</div>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-lg-4">
+        <div class="glass-card p-4" style="transition:none;">
+            <div style="font-size:0.72rem; color:var(--text-muted); text-transform:uppercase; letter-spacing:0.5px; font-weight:600; margin-bottom:1rem;">Sender Info</div>
+
+            <!-- Sender Avatar -->
+            <div style="text-align:center; margin-bottom:1.25rem;">
+                <div style="width:64px; height:64px; border-radius:50%; background:var(--gradient-1); display:flex; align-items:center; justify-content:center; font-family:var(--font-display); font-weight:800; font-size:1.5rem; color:#fff; margin:0 auto 0.75rem;">
+                    @Model.Name.Substring(0,1).ToUpper()
+                </div>
+                <div style="font-weight:700; font-size:1rem;">@Model.Name</div>
+            </div>
+
+            @foreach (var info in new[] {
+                ("bi bi-envelope-fill", "Email", Model.Email, "mailto:" + Model.Email),
+                ("bi bi-calendar-fill", "Date", Model.SentAt.ToString("MMMM d, yyyy"), (string)null),
+                ("bi bi-clock-fill", "Time", Model.SentAt.ToString("h:mm tt"), (string)null)
+            })
+            {
+                <div style="display:flex; align-items:flex-start; gap:10px; padding:10px 0; border-bottom:1px solid var(--border);">
+                    <div style="width:32px; height:32px; border-radius:8px; background:rgba(0,212,255,0.1); display:flex; align-items:center; justify-content:center; flex-shrink:0;">
+                        <i class="@info.Item1" style="color:var(--primary); font-size:0.78rem;"></i>
+                    </div>
+                    <div>
+                        <div style="font-size:0.7rem; color:var(--text-muted); text-transform:uppercase; letter-spacing:0.3px; font-weight:600;">@info.Item2</div>
+                        @if (info.Item4 != null)
+                        {
+                            <a href="@info.Item4" style="font-size:0.85rem; color:var(--primary); text-decoration:none; font-weight:500;">@info.Item3</a>
+                        }
+                        else
+                        {
+                            <div style="font-size:0.85rem; color:var(--text-primary); font-weight:500;">@info.Item3</div>
+                        }
+                    </div>
+                </div>
+            }
+
+            <!-- Reply Button -->
+            <a href="mailto:@Model.Email?subject=Re: @Model.Subject" class="btn-primary-custom w-100 justify-content-center mt-3">
+                <i class="bi bi-reply-fill"></i> Reply via Email
+            </a>
+        </div>
+    </div>
+</div>

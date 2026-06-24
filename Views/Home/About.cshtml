@@ -1,0 +1,122 @@
+@{
+    ViewData["Title"] = "About";
+    var skills = ViewBag.Skills as List<PortfolioApp.Models.Skill> ?? new();
+}
+
+<section style="padding-top:5rem; padding-bottom:3rem;">
+    <div class="container">
+        <!-- Page Header -->
+        <div class="row mb-5">
+            <div class="col-lg-8">
+                <div class="section-label">About Me</div>
+                <h1 class="section-title">The Developer Behind the Code</h1>
+                <p class="section-desc" style="max-width:600px;">
+                    Passionate about creating elegant, performant web applications that solve real problems.
+                </p>
+            </div>
+        </div>
+
+        <div class="row g-5 align-items-start">
+            <!-- Profile Column -->
+            <div class="col-lg-4">
+                <div class="glass-card p-0 overflow-hidden reveal" style="transition:none; transform:none;">
+                    <!-- Top gradient bar -->
+                    <div style="height:4px; background:var(--gradient-1);"></div>
+                    <div class="p-4">
+                        <div style="width:100px; height:100px; border-radius:50%; background:var(--gradient-1); display:flex; align-items:center; justify-content:center; margin:0 auto 1.25rem; font-family:var(--font-display); font-weight:800; font-size:2.2rem; color:#fff;">
+                            MAS
+                        </div>
+                        <div style="text-align:center; margin-bottom:1.5rem;">
+                            <h3 style="font-family:var(--font-display); font-weight:700; font-size:1.1rem;">Muhammad Adeel Saeed</h3>
+                            <p style="color:var(--primary); font-size:0.85rem; font-weight:500;">Full Stack ASP.NET Developer</p>
+                        </div>
+
+                        <div style="border-top:1px solid var(--border); padding-top:1.25rem;">
+                            @foreach (var item in new[] {
+                                ("bi bi-geo-alt-fill", "Location", "Pakistan"),
+                                ("bi bi-mortarboard-fill", "Education", "FSc Pre-Engineering"),
+                                ("bi bi-envelope-fill", "Email", "adeelsaeed.877@gmail.com"),
+                                ("bi bi-telephone-fill", "Phone", "+92 311 9088554"),
+                                ("bi bi-github", "GitHub", "Adeel Saeed")
+                            })
+                            {
+                                <div style="display:flex; align-items:flex-start; gap:10px; margin-bottom:0.875rem;">
+                                    <div style="width:32px; height:32px; border-radius:8px; background:rgba(0,212,255,0.1); display:flex; align-items:center; justify-content:center; flex-shrink:0;">
+                                        <i class="@item.Item1" style="color:var(--primary); font-size:0.8rem;"></i>
+                                    </div>
+                                    <div>
+                                        <div style="font-size:0.7rem; color:var(--text-muted); text-transform:uppercase; letter-spacing:0.5px; font-weight:600;">@item.Item2</div>
+                                        <div style="font-size:0.85rem; color:var(--text-primary); margin-top:1px;">@item.Item3</div>
+                                    </div>
+                                </div>
+                            }
+                        </div>
+
+                        <a href="/Home/DownloadResume" class="btn-primary-custom w-100 justify-content-center mt-3">
+                            <i class="bi bi-download"></i> Download Resume
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Content Column -->
+            <div class="col-lg-8">
+                <!-- Bio -->
+                <div class="reveal">
+                    <h2 style="font-family:var(--font-display); font-size:1.5rem; font-weight:700; margin-bottom:1rem;">
+                        Building the Web, One Line at a Time
+                    </h2>
+                    <p style="color:var(--text-secondary); line-height:1.8; margin-bottom:1rem; font-size:0.95rem;">
+                        I'm a passionate <strong style="color:var(--text-primary);">Full Stack ASP.NET Developer</strong> with hands-on experience in building scalable and efficient web applications using <strong style="color:var(--primary);">ASP.NET Core MVC</strong> and <strong style="color:var(--primary);">Entity Framework</strong>.
+                    </p>
+                    <p style="color:var(--text-secondary); line-height:1.8; margin-bottom:1rem; font-size:0.95rem;">
+                        I'm skilled in developing responsive and modern user interfaces using Bootstrap, HTML, and JavaScript, with a strong understanding of backend architecture, database management with SQL Server, and clean coding practices that make projects maintainable and scalable.
+                    </p>
+                    <p style="color:var(--text-secondary); line-height:1.8; font-size:0.95rem;">
+                        Currently pursuing my FSc (Pre-Engineering) at <strong style="color:var(--text-primary);">Dubai International Public School & College</strong> (Class of 2026), I combine academic rigor with real-world development experience.
+                    </p>
+                </div>
+
+                <!-- What I Do -->
+                <div class="row g-3 mt-3">
+                    @foreach (var card in new[] {
+                        ("bi bi-layers-fill", "Backend Development", "Building robust APIs and server-side logic with ASP.NET Core MVC, Entity Framework, and SQL Server.", "rgba(0,212,255,0.1)", "var(--primary)"),
+                        ("bi bi-palette-fill", "Frontend Design", "Crafting responsive, modern UIs with Bootstrap 5, HTML5, CSS3, and JavaScript animations.", "rgba(124,58,237,0.1)", "#a78bfa"),
+                        ("bi bi-database-fill", "Database Management", "Designing efficient database schemas, writing optimized queries, and managing data with SQL Server.", "rgba(245,158,11,0.1)", "var(--accent)"),
+                        ("bi bi-shield-check-fill", "Clean Architecture", "Following SOLID principles and clean code practices for maintainable, scalable applications.", "rgba(16,185,129,0.1)", "#34d399")
+                    })
+                    {
+                        <div class="col-sm-6 reveal">
+                            <div class="glass-card p-3 h-100" style="transition:none;">
+                                <div style="width:40px; height:40px; border-radius:10px; background:@card.Item4; display:flex; align-items:center; justify-content:center; margin-bottom:0.875rem;">
+                                    <i class="@card.Item1" style="color:@card.Item5; font-size:1rem;"></i>
+                                </div>
+                                <h4 style="font-family:var(--font-display); font-size:0.95rem; font-weight:700; margin-bottom:0.4rem;">@card.Item2</h4>
+                                <p style="font-size:0.82rem; color:var(--text-secondary); line-height:1.6; margin:0;">@card.Item3</p>
+                            </div>
+                        </div>
+                    }
+                </div>
+
+                <!-- Education -->
+                <div class="reveal mt-4">
+                    <h3 style="font-family:var(--font-display); font-size:1.1rem; font-weight:700; margin-bottom:1rem; color:var(--text-primary);">
+                        <i class="bi bi-mortarboard-fill me-2" style="color:var(--primary);"></i> Education
+                    </h3>
+                    <div class="glass-card p-3" style="transition:none;">
+                        <div style="display:flex; align-items:flex-start; gap:16px;">
+                            <div style="width:50px; height:50px; border-radius:12px; background:rgba(0,212,255,0.1); display:flex; align-items:center; justify-content:center; flex-shrink:0;">
+                                <i class="bi bi-building" style="color:var(--primary); font-size:1.3rem;"></i>
+                            </div>
+                            <div>
+                                <div style="font-family:var(--font-display); font-weight:700; font-size:1rem;">FSc (Pre-Engineering)</div>
+                                <div style="color:var(--primary); font-size:0.85rem; font-weight:500;">Dubai International Public School & College</div>
+                                <div style="color:var(--text-muted); font-size:0.8rem; margin-top:3px;">Expected Graduation: 2026</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>

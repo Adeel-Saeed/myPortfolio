@@ -1,0 +1,234 @@
+@{
+    ViewData["Title"] = "Home";
+    var projects = ViewBag.FeaturedProjects as List<PortfolioApp.Models.Project> ?? new();
+    var skills = ViewBag.Skills as List<PortfolioApp.Models.Skill> ?? new();
+}
+
+<!-- HERO SECTION -->
+<section class="hero">
+    <div class="container">
+        <div class="row align-items-center g-5">
+            <div class="col-lg-7">
+                <div class="hero-label">
+                    <span class="dot"></span>
+                    Available for Work
+                </div>
+                <h1 class="hero-title">
+                    Hi, I'm <span class="gradient-text">Adeel Saeed</span><br/>
+                    <span id="typingText" style="min-height:1.2em; display:inline-block;"></span><span style="color:var(--primary); animation: pulse 1s infinite;">|</span>
+                </h1>
+                <p class="hero-subtitle">
+                    Passionate Full Stack ASP.NET Developer crafting scalable web applications with clean architecture, elegant UI, and robust backends.
+                </p>
+                <div class="hero-actions">
+                    <a href="/Home/Projects" class="btn-primary-custom">
+                        <i class="bi bi-grid-3x3-gap-fill"></i> View Projects
+                    </a>
+                    <a href="/Home/Contact" class="btn-outline-custom">
+                        <i class="bi bi-send-fill"></i> Get In Touch
+                    </a>
+                    <a href="/Home/DownloadResume" class="btn-outline-custom" style="border-color:rgba(245,158,11,0.5); color:var(--accent);">
+                        <i class="bi bi-download"></i> Resume
+                    </a>
+                </div>
+
+                <div class="hero-stats">
+                    <div class="stat-item">
+                        <div class="stat-num count-up" data-target="2" data-suffix="+">0+</div>
+                        <div class="stat-label">Projects Built</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-num count-up" data-target="10" data-suffix="+">0+</div>
+                        <div class="stat-label">Technologies</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-num count-up" data-target="1" data-suffix="yr">0yr</div>
+                        <div class="stat-label">Experience</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-lg-5 d-flex justify-content-center">
+                <div class="hero-profile animate-float">
+                    <div class="profile-card" style="max-width:300px;">
+                        <div class="profile-avatar">MAS</div>
+                        <div class="profile-name">Muhammad Adeel Saeed</div>
+                        <div class="profile-title">Full Stack ASP.NET Developer</div>
+                        <div class="profile-badges">
+                            <span class="badge-tech">ASP.NET Core</span>
+                            <span class="badge-tech">C#</span>
+                            <span class="badge-tech">EF Core</span>
+                            <span class="badge-tech">SQL Server</span>
+                        </div>
+                        <div class="profile-social">
+                            <a href="https://github.com/AdeelSaeed" target="_blank" class="social-btn" title="GitHub">
+                                <i class="bi bi-github"></i>
+                            </a>
+                            <a href="mailto:adeelsaeed.877@gmail.com" class="social-btn" title="Email">
+                                <i class="bi bi-envelope-fill"></i>
+                            </a>
+                            <a href="tel:+923119088554" class="social-btn" title="Phone">
+                                <i class="bi bi-telephone-fill"></i>
+                            </a>
+                        </div>
+                        <!-- Status indicator -->
+                        <div style="margin-top:1.25rem; padding:0.75rem; background:rgba(16,185,129,0.08); border:1px solid rgba(16,185,129,0.2); border-radius:10px;">
+                            <div style="display:flex; align-items:center; gap:8px; font-size:0.82rem;">
+                                <span style="width:8px; height:8px; border-radius:50%; background:#34d399; animation: pulse 2s infinite; flex-shrink:0;"></span>
+                                <span style="color:#34d399; font-weight:500;">Open to new opportunities</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- TECH STACK STRIP -->
+<section style="padding:2.5rem 0; border-top:1px solid var(--border); border-bottom:1px solid var(--border);">
+    <div class="container">
+        <div class="text-center mb-3" style="font-size:0.78rem; color:var(--text-muted); letter-spacing:2px; text-transform:uppercase; font-weight:600;">
+            Technology Stack
+        </div>
+        <div class="d-flex flex-wrap justify-content-center align-items-center gap-4">
+            @foreach (var tech in new[] {
+                ("devicon-csharp-plain colored", "C#"),
+                ("devicon-dotnetcore-plain colored", ".NET Core"),
+                ("devicon-javascript-plain colored", "JavaScript"),
+                ("devicon-bootstrap-plain colored", "Bootstrap"),
+                ("devicon-microsoftsqlserver-plain colored", "SQL Server"),
+                ("devicon-visualstudio-plain colored", "Visual Studio"),
+                ("devicon-html5-plain colored", "HTML5"),
+                ("devicon-css3-plain colored", "CSS3")
+            })
+            {
+                <div class="reveal" style="text-align:center;">
+                    <i class="@tech.Item1" style="font-size:2rem; opacity:0.8;"></i>
+                    <div style="font-size:0.72rem; color:var(--text-muted); margin-top:4px;">@tech.Item2</div>
+                </div>
+            }
+        </div>
+    </div>
+</section>
+
+<!-- FEATURED PROJECTS -->
+<section>
+    <div class="container">
+        <div class="row justify-content-center text-center mb-5">
+            <div class="col-lg-6">
+                <div class="section-label justify-content-center">Featured Work</div>
+                <h2 class="section-title">Recent Projects</h2>
+                <p class="section-desc mx-auto">Hand-picked projects that showcase my expertise in building full-stack web applications.</p>
+            </div>
+        </div>
+
+        <div class="row g-4">
+            @foreach (var project in projects)
+            {
+                <div class="col-md-6 reveal">
+                    <div class="project-card h-100">
+                        <div class="project-card-img">
+                            @if (!string.IsNullOrEmpty(project.ImageUrl))
+                            {
+                                <img src="@project.ImageUrl" alt="@project.Title" />
+                            }
+                            else
+                            {
+                                <i class="bi bi-window-stack" style="color:var(--primary); opacity:0.5;"></i>
+                            }
+                        </div>
+                        <div class="project-card-body">
+                            <h3 class="project-card-title">@project.Title</h3>
+                            <p class="project-card-desc">@project.Description</p>
+                            <div class="tech-tags">
+                                @foreach (var tech in project.Technologies.Split(','))
+                                {
+                                    <span class="tech-tag">@tech.Trim()</span>
+                                }
+                            </div>
+                            <div class="project-links">
+                                @if (!string.IsNullOrEmpty(project.GitHubUrl))
+                                {
+                                    <a href="@project.GitHubUrl" target="_blank" class="project-link primary">
+                                        <i class="bi bi-github"></i> GitHub
+                                    </a>
+                                }
+                                @if (!string.IsNullOrEmpty(project.LiveUrl))
+                                {
+                                    <a href="@project.LiveUrl" target="_blank" class="project-link primary">
+                                        <i class="bi bi-arrow-up-right-square"></i> Live Demo
+                                    </a>
+                                }
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+
+        <div class="text-center mt-5 reveal">
+            <a href="/Home/Projects" class="btn-primary-custom">
+                View All Projects <i class="bi bi-arrow-right"></i>
+            </a>
+        </div>
+    </div>
+</section>
+
+<!-- SKILLS PREVIEW -->
+<section style="background: rgba(0,212,255,0.02); border-top:1px solid var(--border); border-bottom:1px solid var(--border);">
+    <div class="container">
+        <div class="row align-items-center g-5">
+            <div class="col-lg-5">
+                <div class="section-label">Technical Skills</div>
+                <h2 class="section-title">My Expertise</h2>
+                <p class="section-desc">Proficient in a range of technologies across the full stack, with a specialization in the Microsoft .NET ecosystem.</p>
+                <a href="/Home/Skills" class="btn-outline-custom mt-2">
+                    View All Skills <i class="bi bi-arrow-right"></i>
+                </a>
+            </div>
+            <div class="col-lg-7">
+                <div class="reveal">
+                    @foreach (var skill in skills.Take(6))
+                    {
+                        <div class="skill-item">
+                            <div class="skill-name">
+                                <i class="@(skill.IconClass ?? "bi bi-code-slash")"></i>
+                                @skill.Name
+                            </div>
+                            <div class="skill-bar-wrap">
+                                <div class="skill-bar">
+                                    <div class="skill-bar-fill" data-width="@skill.ProficiencyLevel"></div>
+                                </div>
+                            </div>
+                            <div class="skill-pct">@skill.ProficiencyLevel%</div>
+                        </div>
+                    }
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- CTA SECTION -->
+<section>
+    <div class="container">
+        <div class="reveal">
+            <div class="glass-card text-center" style="padding:4rem 2rem; background: linear-gradient(135deg, rgba(0,212,255,0.05) 0%, rgba(124,58,237,0.05) 100%); border-color: rgba(0,212,255,0.2);">
+                <div class="section-label justify-content-center">Let's Work Together</div>
+                <h2 class="section-title" style="max-width:500px; margin:0 auto 1rem;">Ready to Build Something Amazing?</h2>
+                <p style="color:var(--text-secondary); max-width:450px; margin:0 auto 2rem; font-size:0.95rem;">
+                    I'm open to freelance projects, internships, and full-time opportunities. Let's connect and discuss how I can help bring your ideas to life.
+                </p>
+                <div class="d-flex justify-content-center gap-3 flex-wrap">
+                    <a href="/Home/Contact" class="btn-primary-custom">
+                        <i class="bi bi-chat-dots-fill"></i> Start a Conversation
+                    </a>
+                    <a href="mailto:adeelsaeed.877@gmail.com" class="btn-outline-custom">
+                        <i class="bi bi-envelope-fill"></i> adeelsaeed.877@gmail.com
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
